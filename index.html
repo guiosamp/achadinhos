@@ -10,7 +10,7 @@
 <meta property="og:title" content="Achadinhos do Nenê — ofertas pra criança pequena, todo dia">
 <meta property="og:description" content="Garimpo produtos bem avaliados, com preço e link. Grátis, e você sai quando quiser.">
 <meta property="og:type" content="website">
-<!-- Cartao social: gerado a partir de og.html (1200x630). Para trocar, suba outro og-image.png na raiz do repositorio. -->
+<!-- Cartao social: gerado a partir de og.html (1200x630) -->
 <meta property="og:image" content="https://guiosamp.github.io/achadinhos/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -106,6 +106,21 @@
     transform:translateY(110%); transition:transform .22s ease}
   .fixa.on{transform:translateY(0)}
   .fixa .btn{margin:0; padding:13px 16px; font-size:16.5px; box-shadow:none}
+  /* prova social e vagas (so aparecem se voce preencher os numeros reais) */
+  .prova{margin:14px 0 0; font-size:15px; font-weight:600; color:var(--suave)}
+  .prova[hidden]{display:none}
+  .prova b{color:var(--marrom)}
+  .barra{height:8px; background:var(--creme2); border:1px solid var(--linha); border-radius:999px; overflow:hidden; margin-top:6px}
+  .barra i{display:block; height:100%; background:var(--terracota); border-radius:999px}
+  /* carrossel de exemplos */
+  .carrossel{display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding:0 20px; padding:4px 20px 12px; margin:0 -20px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+  .carrossel::-webkit-scrollbar{display:none}
+  .slide{flex:0 0 80%; scroll-snap-align:start; background:#E7DDD0; border-radius:var(--raio); padding:10px; box-shadow:var(--sombra)}
+  .foto{display:block; width:100%; aspect-ratio:4/3; object-fit:contain; background:#fff; border-radius:12px; margin-bottom:8px}
+  .slide .bolha{max-width:100%; border-radius:12px}
+  .pontos{display:flex; justify-content:center; gap:8px; margin-top:2px}
+  .pontos i{width:8px; height:8px; border-radius:50%; background:var(--linha); transition:background .2s}
+  .pontos i.on{background:var(--terracota)}
   @media (min-width:560px){h1{font-size:36px} .fixa{display:none} footer{padding-bottom:30px}}
   @media (prefers-reduced-motion:reduce){*{transition:none!important; scroll-behavior:auto!important}}
 </style>
@@ -161,6 +176,10 @@
         <span class="txt">Prefiro o canal do Telegram<small>Os mesmos achados, sem expor seu número</small></span>
       </a>
       <p class="mini">Grátis. Você sai quando quiser.</p>
+      <div class="prova" id="prova" hidden>
+        <div id="provaMembros"></div>
+        <div id="provaVagas" hidden><span id="provaVagasTxt"></span><div class="barra"><i id="provaBarra"></i></div></div>
+      </div>
     </div>
   </div>
 </header>
@@ -168,24 +187,50 @@
 <main class="wrap">
   <section>
     <h2>Assim chega no seu celular</h2>
-    <div class="zap-tela">
-      <div class="bolha">
-        <b>🧸 Kit 5 bodies de algodão, bebê</b>
-        ⭐ 4,9 · Loja oficial<br>
-        <span class="de">De R$ 89,90</span> → <span class="por">R$ 49,90</span><br>
-        🎟️ Cupom disponível: resgate antes de comprar<br>
-        👉 link direto da oferta
-        <span class="hora">09:42</span>
-      </div>
+    <div class="carrossel" id="carrossel" tabindex="0" role="region" aria-label="Exemplos de ofertas postadas no grupo">
+        <div class="slide">
+          <img class="foto" src="exemplos/1.jpg" alt="Sandália infantil de couro caramelo com fivela" width="900" height="900" loading="lazy">
+          <div class="bolha">
+            <b>🧡 Papete Infantil Menino Menina Sandália Casual com Velcro Palmilha Macia 18 ao 27</b>
+            💰 <span class="por">R$ 76,70</span><br>
+            ⭐ 4,9 · 27 vendidos<br>
+            🎟️ Resgate seus cupons: s.shopee.com.br/907Z0tXToq<br>
+            🛒 Confira aqui: s.shopee.com.br/3B9pOiq3pN
+            <span class="hora">11:02</span>
+          </div>
+        </div>
+        <div class="slide">
+          <img class="foto" src="exemplos/2.jpg" alt="Caixa de blocos magnéticos de madeira, 84 peças" width="900" height="900" loading="lazy">
+          <div class="bolha">
+            <b>🧡 Blocos Magnéticos Educativos 84 Peças Brinquedo Infantil Criativo de Montar Construção</b>
+            💰 <span class="de">de R$ 139,44 por</span> <span class="por">R$ 99,00</span> <span class="de">(-29%)</span><br>
+            ⭐ 5,0 · 13 vendidos<br>
+            🎟️ Resgate seus cupons: s.shopee.com.br/907Z0tXToq<br>
+            🛒 Confira aqui: s.shopee.com.br/9AR2o9ryab
+            <span class="hora">13:03</span>
+          </div>
+        </div>
+        <div class="slide">
+          <img class="foto" src="exemplos/3.jpg" alt="Pote de madeira com estrelas coloridas, recompensa infantil" width="900" height="900" loading="lazy">
+          <div class="bolha">
+            <b>🧡 Pote da Conquista Infantil em MDF Educativo Lúdico Para Crianças Recompensa Positiva Original</b>
+            💰 <span class="por">R$ 59,99</span><br>
+            ⭐ 4,9 · 20 vendidos<br>
+            🎟️ Resgate seus cupons: s.shopee.com.br/907Z0tXToq<br>
+            🛒 Confira aqui: s.shopee.com.br/7KzOcmyxJ8
+            <span class="hora">13:05</span>
+          </div>
+        </div>
     </div>
-    <p class="nota">Exemplo ilustrativo do formato. Produtos e preços reais variam todo dia.</p>
+    <div class="pontos" id="pontos" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <p class="nota">Três ofertas reais que entraram no grupo (deslize para ver mais). O garimpo muda todo dia.</p>
   </section>
 
   <section>
     <h2>Como funciona</h2>
     <ol class="passos">
       <li>Toque no botão e entre no grupo ou canal</li>
-      <li>Receba de 8 a 20 ofertas por dia, espalhadas no dia</li>
+      <li>Receba de 8 a 20 ofertas por dia. Quem está no grupo vê na hora, antes de o cupom ou o estoque acabar</li>
       <li>Gostou? Toque no link e compre na Shopee</li>
     </ol>
   </section>
@@ -253,6 +298,39 @@
   if ('IntersectionObserver' in window && fixa && alvo) {
     new IntersectionObserver(function(es){ fixa.classList.toggle('on', !es[0].isIntersecting); }, {threshold:0}).observe(alvo);
   } else if (fixa) { fixa.classList.add('on'); }
+</script>
+<script>
+  /* ============================================================
+     NUMEROS REAIS (preencha so com dados verdadeiros e atualize de tempos em tempos)
+     - MEMBROS_ZAP: quantas pessoas tem hoje no grupo do WhatsApp. 0 = nao mostra nada.
+     - LIMITE_ZAP: 1024 e o teto real de um grupo de WhatsApp.
+     - As vagas so aparecem quando restam VAGAS_MOSTRAR_ABAIXO_DE ou menos (escassez real).
+     ============================================================ */
+  var MEMBROS_ZAP = 0, LIMITE_ZAP = 1024, VAGAS_MOSTRAR_ABAIXO_DE = 200;
+  (function(){
+    if (!(MEMBROS_ZAP > 0)) return;
+    var nf = new Intl.NumberFormat('pt-BR');
+    document.getElementById('provaMembros').innerHTML = '👥 <b>' + nf.format(MEMBROS_ZAP) + ' pessoas</b> já recebem os achados no WhatsApp';
+    var vagas = Math.max(LIMITE_ZAP - MEMBROS_ZAP, 0);
+    if (vagas <= VAGAS_MOSTRAR_ABAIXO_DE) {
+      document.getElementById('provaVagasTxt').innerHTML = '🔥 Restam <b>' + nf.format(vagas) + ' vagas</b> no grupo do WhatsApp (o limite é ' + nf.format(LIMITE_ZAP) + ')';
+      document.getElementById('provaBarra').style.width = Math.min(100, Math.round(MEMBROS_ZAP / LIMITE_ZAP * 100)) + '%';
+      document.getElementById('provaVagas').hidden = false;
+    }
+    document.getElementById('prova').hidden = false;
+  })();
+</script>
+<script>
+  // pontinhos do carrossel
+  (function(){
+    var c = document.getElementById('carrossel'), p = document.querySelectorAll('#pontos i');
+    if (!c || !p.length) return;
+    c.addEventListener('scroll', function(){
+      var s = c.children[0], passo = s.offsetWidth + 12;
+      var i = Math.min(p.length - 1, Math.round(c.scrollLeft / passo));
+      for (var k = 0; k < p.length; k++) p[k].classList.toggle('on', k === i);
+    }, {passive:true});
+  })();
 </script>
 </body>
 </html>
