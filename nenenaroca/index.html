@@ -195,6 +195,12 @@
     return {origem:q.get('utm_source')||'direto', campanha:q.get('utm_campaign')||'-', criativo:q.get('utm_content')||'-'};
   }
   function escolher(canal, local){
+    // Dispara no pointerdown (antes do toque abrir o WhatsApp) e no click como reserva:
+    // a trava garante UM evento por botao, mesmo com os dois disparando.
+    var chave = canal + '|' + local;
+    escolher._feitos = escolher._feitos || {};
+    if (escolher._feitos[chave]) return;
+    escolher._feitos[chave] = true;
     var o = origem();
     if (TEM_PIXEL) { fbq('track','Lead',{content_name:canal, canal:canal, local:local, origem:o.origem, campanha:o.campanha, criativo:o.criativo}); }
     try { console.log('[clique]', canal, local, o); } catch(e){}
@@ -211,11 +217,11 @@
     <p class="suave" style="font-weight:700; margin-bottom:18px">Achadinhos do Nenê – Ofertas de roupinha, brinquedo, banho e escola</p>
 
     <div id="cta">
-      <a class="btn btn-zap" href="https://chat.whatsapp.com/GsQX40lNoouH9ZOsnmPFBy" target="_blank" rel="noopener" onclick="escolher('whatsapp','topo')">
+      <a class="btn btn-zap" href="https://chat.whatsapp.com/GsQX40lNoouH9ZOsnmPFBy" target="_blank" rel="noopener" onpointerdown="escolher('whatsapp','topo')" onclick="escolher('whatsapp','topo')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.5z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-2-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z" fill="currentColor" stroke="none"/></svg>
         <span class="txt">Entrar no grupo<small>no WhatsApp, todo dia</small></span>
       </a>
-      <a class="btn btn-tele" href="https://t.me/nenenaroca" target="_blank" rel="noopener" onclick="escolher('telegram','topo')">
+      <a class="btn btn-tele" href="https://t.me/nenenaroca" target="_blank" rel="noopener" onpointerdown="escolher('telegram','topo')" onclick="escolher('telegram','topo')">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 11.5 21 3l-3.2 17-5.3-4-2.7 2.5-.8-5.3z"/></svg>
         <span class="txt">Prefiro o canal do Telegram<small>Os mesmos achados, sem expor seu número</small></span>
       </a>
@@ -316,11 +322,11 @@
 
   <section>
     <p class="junte" id="junte">Pronto pra receber os achados?</p>
-    <a class="btn btn-zap" href="https://chat.whatsapp.com/GsQX40lNoouH9ZOsnmPFBy" target="_blank" rel="noopener" onclick="escolher('whatsapp','final')">
+    <a class="btn btn-zap" href="https://chat.whatsapp.com/GsQX40lNoouH9ZOsnmPFBy" target="_blank" rel="noopener" onpointerdown="escolher('whatsapp','final')" onclick="escolher('whatsapp','final')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.5z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-2-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z" fill="currentColor" stroke="none"/></svg>
       <span class="txt">Entrar agora no grupo<small>no WhatsApp, todo dia</small></span>
     </a>
-    <a class="btn btn-tele" href="https://t.me/nenenaroca" target="_blank" rel="noopener" onclick="escolher('telegram','final')">
+    <a class="btn btn-tele" href="https://t.me/nenenaroca" target="_blank" rel="noopener" onpointerdown="escolher('telegram','final')" onclick="escolher('telegram','final')">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 11.5 21 3l-3.2 17-5.3-4-2.7 2.5-.8-5.3z"/></svg>
       <span class="txt">Entrar no canal do Telegram</span>
     </a>
@@ -341,7 +347,7 @@
 </footer>
 
 <div class="fixa" id="fixa">
-  <a class="btn btn-zap" href="https://chat.whatsapp.com/GsQX40lNoouH9ZOsnmPFBy" target="_blank" rel="noopener" onclick="escolher('whatsapp','barra_fixa')">
+  <a class="btn btn-zap" href="https://chat.whatsapp.com/GsQX40lNoouH9ZOsnmPFBy" target="_blank" rel="noopener" onpointerdown="escolher('whatsapp','barra_fixa')" onclick="escolher('whatsapp','barra_fixa')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.5z"/></svg>
     <span class="txt">Entrar no grupo do WhatsApp</span>
   </a>
